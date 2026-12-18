@@ -4,6 +4,7 @@ import { AnimatePresence } from 'motion/react';
 import { IntroContext, isReduced } from './lib/hooks';
 import { TransitionProvider } from './lib/transition';
 import { ScrollTrigger } from './lib/gsap';
+import { warmUp } from './lib/api';
 import SmoothScroll from './components/SmoothScroll';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
@@ -52,6 +53,8 @@ export default function App() {
     window.__lenis?.[loading ? 'stop' : 'start']?.();
     if (!loading) setTimeout(() => ScrollTrigger.refresh(), 300);
   }, [loading]);
+
+  useEffect(() => { warmUp(); }, []);
 
   // Fonts change text metrics — pinned sections must re-measure once they settle.
   useEffect(() => { document.fonts?.ready.then(() => ScrollTrigger.refresh()); }, []);
