@@ -13,7 +13,7 @@ export async function connectDB(uri) {
   }
   try {
     mongoose.set('strictQuery', true);
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
     connected = true;
     console.log('[db] MongoDB connected');
     mongoose.connection.on('disconnected', () => {
